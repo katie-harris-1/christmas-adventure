@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173c34">
+<meta name="description" content="A Christmas adventure for Helen and Rob.">
+<meta name="robots" content="noindex,nofollow">
+<title>A Christmas Adventure · Helen &amp; Rob</title>
+<style>
+:root{--forest:#173c34;--deep:#102e28;--paper:#f8f2df;--ink:#273b32;--gold:#e2bc72;--muted:#69766a;--line:#d6c8a7;--red:#9c493d;--shadow:0 24px 56px #071e1860}
+*{box-sizing:border-box}
+html{min-height:100%;font-size:16px}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3c6350 0%,var(--forest) 45%,var(--deep) 100%);color:var(--ink);font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100svh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(circle at 10px 11px,#bdbd8e 1px,transparent 1.7px),radial-gradient(circle at 35px 37px,#bdbd8e 1px,transparent 1.5px);background-size:53px 53px}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #bb8739;outline-offset:4px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.wrap{max-width:780px;margin:0 auto;padding:29px 20px 46px;position:relative}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f5ead1;margin:0 auto 26px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.star{font-size:24px;color:var(--gold);line-height:1}
+.reset{background:none;border:1px solid #ffffff36;color:#eee5d2;padding:8px 12px;border-radius:100px;font-size:12px}
+.reset:hover{background:#ffffff15}
+.hero{text-align:center;color:#fff8e9;max-width:600px;margin:0 auto 26px}
+.seal{display:grid;place-items:center;width:68px;height:68px;border:1px solid #dfba72a6;border-radius:50%;margin:0 auto 18px;position:relative;color:var(--gold);font-family:Georgia,serif;font-size:37px;line-height:1}
+.seal:before{content:"";position:absolute;inset:5px;border:1px dashed #dfba7288;border-radius:50%}
+.kicker{text-transform:uppercase;letter-spacing:.21em;font-size:11px;font-weight:750;color:var(--gold);margin:0 0 9px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(37px,7vw,62px);letter-spacing:-.035em;line-height:1.03;margin:0 0 10px}
+.hero p:last-child{color:#dddccc;margin:0;font-size:15px;line-height:1.55}
+.paper{background-color:var(--paper);background-image:radial-gradient(ellipse at 10% 0%,#fdf9ed 0%,transparent 55%),repeating-linear-gradient(0deg,#80672d03 0px,#80672d03 1px,transparent 1px,transparent 4px);border:1px solid #e6d6ab;border-radius:6px;box-shadow:var(--shadow);position:relative;padding:clamp(22px,5vw,44px);overflow:hidden}
+.paper:after{content:"";pointer-events:none;position:absolute;inset:8px;border:1px solid #cfbd9380;border-radius:3px}
+.paper>*{position:relative;z-index:1}
+.intro{max-width:530px;margin:0 auto;text-align:center;padding:14px 0}
+.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:#81693e;margin:0 0 10px}
+h2{font-size:clamp(27px,5.3vw,40px);letter-spacing:-.025em;line-height:1.12;margin:0 0 15px}
+p{line-height:1.65}
+.intro p{color:#445145;margin:11px 0}
+.divider{display:flex;gap:10px;align-items:center;justify-content:center;color:#a58a52;margin:20px 0}
+.divider:before,.divider:after{content:"";height:1px;background:var(--line);width:55px}
+.primary{background:var(--forest);color:#fff8e8;border:0;border-radius:4px;min-height:53px;padding:13px 22px;font-weight:700;box-shadow:0 3px 0 #0d2c24;transition:background .15s,transform .15s}
+.primary:hover{background:#285344}.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #0d2c24}
+.intro .primary{margin-top:12px;width:min(100%,320px)}
+.route{display:grid;grid-template-columns:repeat(3,1fr);position:relative;gap:6px;margin:0 0 22px;color:#eee6d4}
+.route:before{content:"";position:absolute;top:20px;left:16.66%;right:16.66%;border-top:1px dashed #d9b66b90}
+.stop{text-align:center;position:relative;min-width:0}
+.stop-symbol{width:41px;height:41px;display:grid;place-items:center;margin:0 auto 8px;border-radius:50%;border:1px solid #b6ac83;background:#244b3e;color:#e0d6bc;font-family:Georgia,serif;font-size:16px}
+.stop.active .stop-symbol{background:var(--gold);color:#1b392f;border-color:var(--gold);box-shadow:0 0 0 4px #dfba7224}
+.stop.done .stop-symbol{background:#e3e5c9;color:#235143;border-color:#e3e5c9}
+.stop-label{font-weight:750;font-size:10px;letter-spacing:.09em;text-transform:uppercase}.stop-name{font-size:12px;line-height:1.35;margin:3px auto 0;max-width:150px;color:#d1d7cb}
+.progress{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:19px}
+.progress-label{color:#776741;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:11px;white-space:nowrap}
+.segments{display:flex;gap:4px;flex:1;max-width:170px}
+.segment{height:4px;background:#dad0b4;flex:1;border-radius:3px}.segment.done{background:#47745e}.segment.current{background:#b58b45}
+.clue-copy{font-size:clamp(18px,2.7vw,23px);line-height:1.55;margin:10px 0 20px;color:#30453b;white-space:pre-line;font-family:Georgia,serif}
+.puzzle{background:#eee4ca;border:1px solid #dbceaa;border-radius:4px;padding:16px 18px;margin:0 0 22px;white-space:pre-line;font-family:Georgia,serif;line-height:1.65;font-size:19px;letter-spacing:.025em}
+.puzzle.tiles{text-align:center;font-family:system-ui,sans-serif;font-size:clamp(17px,4vw,26px);font-weight:750;letter-spacing:.13em;overflow-wrap:anywhere}
+.answer-label{display:block;font-size:13px;font-weight:750;margin-bottom:8px}
+.answer-row{display:flex;gap:10px}
+input{min-width:0;flex:1;background:#fffdf5;border:1px solid #baad8c;border-radius:4px;padding:14px;color:var(--ink);min-height:52px;font-size:16px}
+input::placeholder{color:#858579}input[aria-invalid=true]{border-color:var(--red)}
+.error{margin:10px 0 0;color:#873f34;font-size:13px;font-weight:650}
+.hint-button{background:none;border:0;color:#766135;padding:12px 0 2px;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.hint{font-size:14px;color:#675a3c;border-left:2px solid #c3a36b;padding:0 0 0 12px;margin:12px 0 0}
+.success{margin:0 0 16px;padding:11px 13px;background:#e2ead8;border-left:3px solid #47745e;color:#2c5944;font-size:13px;line-height:1.5;border-radius:2px}
+.footer{text-align:center;color:#dad8c7;font-size:12px;margin:20px 0 0;line-height:1.6}
+.final-top{text-align:center}
+.final-top .big-star{color:#a6803c;font-size:44px;line-height:1;margin-bottom:10px}
+.final-top p{color:#526154;margin:0 auto 22px;max-width:475px}
+.itinerary{display:grid;gap:0;margin:24px 0 16px}
+.itin{display:grid;grid-template-columns:46px 1fr;gap:15px;padding:18px 0;border-top:1px solid var(--line)}
+.itin:last-child{border-bottom:1px solid var(--line)}
+.itin-num{border:1px solid #baaa80;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#796139;font-family:Georgia,serif;font-size:18px}
+.itin h3{font-size:25px;margin:0 0 4px;color:#26473a;line-height:1.13}
+.itin .eyebrow{margin:0 0 5px;font-size:10px}
+.itin p{font-size:14px;margin:0;color:#536056;line-height:1.5}
+.final-note{font-family:Georgia,serif;text-align:center;font-size:21px;margin:24px 0 0;color:#7c493c}
+.hidden,[hidden]{display:none!important}
+.fade{animation:appear .38s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.wrap{padding:20px 14px 35px}.masthead{margin-bottom:22px}.hero{margin-bottom:22px}.seal{width:56px;height:56px;font-size:30px;margin-bottom:12px}.paper{padding:24px 19px}.answer-row{flex-direction:column;gap:9px}.primary{width:100%}.clue-copy{margin-bottom:16px}.route{margin-bottom:17px}.progress{margin-bottom:15px}.puzzle{padding:12px 14px}.brand{letter-spacing:.09em;font-size:10px}.stop-name{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Interactive puzzles and progressive itinerary */
+.route{display:block;margin:20px 0 0;padding:18px;background:#ffffff0d;border:1px solid #e2bc7240;border-radius:6px;color:#f8f2df}
+.route:before{display:none}.route-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:12px}.route-head h2{font-size:23px;margin:0}.route-head span{font-size:11px;color:#d8cbb0;white-space:nowrap}
+.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.route-stop{display:flex;gap:9px;align-items:center;min-width:0;background:#0d29244d;border:1px solid #ffffff16;border-radius:4px;padding:12px}.route-stop.done{background:#e2ead815;border-color:#e2bc7259}
+.route-index{flex:none;width:28px;height:28px;border:1px solid #a99a78;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#e2bc72}.route-stop.done .route-index{background:#e2bc72;color:#173c34}.route-time{display:block;color:#e2bc72;font-size:12px;font-weight:750;margin-bottom:3px}.route-stop strong{display:block;line-height:1.35;font-size:13px;overflow-wrap:anywhere}
+.journal{margin:12px 0 0;color:#f8f2df;border:1px solid #e2bc7240;border-radius:6px;background:#ffffff0a;padding:12px 16px;font-size:13px}.journal summary{cursor:pointer;font-weight:700;color:#e2bc72}.journal ol{margin:12px 0 0;padding-left:22px}.journal li{margin:7px 0;padding-left:3px}.journal li span{margin-right:8px}.journal li strong{color:#e2bc72}
+.signoff{font-family:Georgia,serif;font-style:italic;color:#7c493c;font-size:18px}.final-signoff{text-align:center;margin:7px 0 0}
+.sequence{font-weight:700;text-align:center;font-size:clamp(21px,4vw,32px);letter-spacing:.012em;overflow-wrap:anywhere}.sequence strong{color:#956b2f}.word-tiles{display:grid;gap:8px;white-space:normal}.word-tiles span{background:#f8f2df;border:1px solid #cbb98e;border-radius:4px;text-align:center;font-family:system-ui,sans-serif;font-weight:750;font-size:clamp(15px,3vw,21px);padding:10px 4px;letter-spacing:.04em}.cipher{grid-template-columns:repeat(5,minmax(0,1fr))}.connection{grid-template-columns:repeat(2,minmax(0,1fr))}
+.safe-grid{display:grid;gap:10px;white-space:normal;font-family:system-ui,sans-serif;font-size:14px;line-height:1.43;letter-spacing:0}.safe-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #d6c8a7}.safe-row:last-child{border:0}.digit-group{flex:none;display:flex;gap:4px}.digit-group span{display:grid;place-items:center;width:28px;height:34px;border:1px solid #bbab80;background:#f8f2df;border-radius:3px;font-weight:750;font-size:18px}
+.bridge-visual{display:block;width:100%;height:auto;margin:0 0 12px;border-radius:5px;overflow:hidden}.bridge-times{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;white-space:normal;text-align:center}.bridge-times>div{display:grid;justify-items:center;background:#f8f2df;border:1px solid #d5c49a;border-radius:4px;padding:7px 2px}.explorer{font-size:22px;color:#476653}.bridge-times strong{font-size:20px;line-height:1}.bridge-times small{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:0}
+.rules{font-family:system-ui,sans-serif;white-space:normal;font-size:14px;line-height:1.5;margin:15px 0;padding-left:20px;letter-spacing:0}.rules li{margin:5px 0}.bridge-question{font-weight:700;white-space:normal;font-size:18px;line-height:1.45;margin:14px 0 0}
+.hint-button:disabled{opacity:.7;text-decoration:none}
+@media(max-width:480px){.route{padding:12px}.route-grid{gap:7px}.route-stop{padding:9px 7px;gap:6px}.route-index{width:24px;height:24px;font-size:10px}.route-stop strong{font-size:12px}.route-time{font-size:11px}.route-head h2{font-size:20px}.safe-row{gap:8px}.digit-group{gap:3px}.digit-group span{width:23px;height:30px;font-size:16px}.safe-grid{font-size:13px}.word-tiles{gap:5px}}
+@media(max-width:340px){.route-grid{grid-template-columns:1fr}.safe-row{align-items:flex-start}.digit-group span{width:21px}.safe-grid{font-size:12px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead"><div class="brand"><span class="star" aria-hidden="true">✦</span> Christmas expedition</div><button id="reset" class="reset" type="button" hidden>Start over</button></header>
+<section class="hero">
+<div class="seal" aria-hidden="true">✧</div>
+<p class="kicker">For Helen &amp; Rob</p>
+<h1>A Christmas<br>Adventure</h1>
+<p>Six puzzles. One day to remember.</p>
+</section>
+<main id="paper" class="paper" aria-label="Christmas adventure"></main>
+<section id="route" class="route" aria-label="Your unlocked itinerary" hidden></section>
+<section id="journal" class="journal" aria-label="Clue journal" hidden></section>
+<footer class="footer" id="footer">Made with love, for Christmas.</footer>
+</div>
+<script>
+"use strict";
+// Change itinerary entries here if plans change. No dates or street addresses are stored.
+const stops=[
+ {time:"11am",title:"Meet at Little Nevis",description:"Our adventure begins together at Little Nevis.",timeAt:1,titleAt:1},
+ {time:"12pm",title:"TRAPT Melbourne",description:"An escape room — put your heads together and beat the clock!",timeAt:2,titleAt:2},
+ {time:"1:30pm",title:"Lunch at a surprise restaurant",description:"A well-earned lunch. The restaurant is a surprise!",timeAt:3,titleAt:4},
+ {time:"4pm onwards",title:"Board games at Little Nevis",description:"Back to Little Nevis for doggo's, board games, snacks",timeAt:5,titleAt:6}
+];
+const clues=[
+ {title:"The missing number",text:"What number comes next in this mysterious sequence?",puzzle:'<div class="sequence">1, 11, 21, 1211, 111221, <strong>?</strong></div>',answers:["312211"],hints:["Put your calculator away. Try describing the numbers out loud instead.","The number 1211 contains one 1, one 2 and two 1s. This gives you 111221. Count each consecutive group of identical digits."],reveal:"First meeting unlocked: 11am at Little Nevis!"},
+ {title:"The encrypted message",text:"Your previous answer, 312211, holds the key to deciphering this secret message. Take its first five digits. Each tells you how many steps backwards to move the corresponding letter through the alphabet.",puzzle:'<div class="word-tiles cipher"><span>W</span><span>S</span><span>C</span><span>R</span><span>U</span></div>',answers:["trapt","trapt melbourne"],hints:["Use the key 3, 1, 2, 2, 1. Move each letter backwards by its matching number.","W moved backwards three places becomes T. S moved back one place becomes R. Work through the remaining three letters."],reveal:"12pm — escape room at TRAPT Melbourne!"},
+ {title:"Crack the safe",text:"Discover the three-digit combination. Only the digits described in each statement are correct.",puzzle:'<div class="safe-grid">'+[
+ ["796","One digit is correct and in the right position. Another is correct but in the wrong position."],
+ ["174","Exactly two digits are correct, both in the wrong position."],
+ ["951","Exactly two digits are correct, both in the wrong position."],
+ ["623","None of these digits are correct."]
+ ].map(([code,detail])=>'<div class="safe-row"><div class="digit-group">'+code.split("").map(d=>'<span>'+d+'</span>').join("")+'</div><span>'+detail+'</span></div>').join("")+'</div>',answers:["719"],hints:["Start by eliminating 6, 2 and 3. What does that tell you about the digits in 796?","Your three digits must be 7, 1 and 9. The second and third statements tell you that 1 cannot be first or last."],reveal:"1:30pm — time for lunch! Solve the next clue to discover more."},
+ {title:"The hidden connection",text:"Find a single word that can be placed before or after each of the six words below to form a recognised word or expression.",puzzle:'<div class="word-tiles connection">'+["PUNCH","FAULT","BACKER","SIGHT","DANCE","BREAK"].map(w=>'<span>'+w+'</span>').join("")+'</div>',answers:["line","a line"],hints:["The connecting word has four letters.","In geometry, it has length but no width."],reveal:"Lunch will be at a surprise restaurant — you'll find out on the day!"},
+ {title:"Order within chaos",text:"The numbers zero to nine have been rearranged according to a secret rule. Eight comes first. Zero comes last. What number occupies the seventh position?",puzzle:'<div class="sequence arrangement">8 &nbsp;·&nbsp; … &nbsp;·&nbsp; <strong>?</strong> &nbsp;·&nbsp; … &nbsp;·&nbsp; 0</div>',answers:["6","six"],hints:["Perhaps you should think of the numbers as words, rather than quantities.","Imagine looking up each number in a dictionary. Which one would appear seventh?"],reveal:"4pm onwards — one final adventure awaits!"},
+ {title:"The bridge at midnight",text:"Five explorers must cross a narrow bridge in the dark before they can reach their final destination. Each takes a different amount of time to cross.",puzzle:'<svg class="bridge-visual" viewBox="0 0 320 140" role="img" aria-labelledby="bridge-title bridge-desc" xmlns="http://www.w3.org/2000/svg"><title id="bridge-title">The bridge at midnight</title><desc id="bridge-desc">Five explorers stand on one side of a narrow bridge over a ravine. One carries a glowing torch.</desc><rect width="320" height="140" rx="7" fill="#18362f"/><circle cx="265" cy="25" r="12" fill="#e6d8a6"/><circle cx="39" cy="15" r="1.1" fill="#e6d8a6"/><circle cx="135" cy="22" r="1" fill="#e6d8a6"/><circle cx="204" cy="12" r="1.1" fill="#e6d8a6"/><circle cx="299" cy="34" r="1" fill="#e6d8a6"/><path d="M0 72 L38 67 78 82 100 79 100 140 0 140Z" fill="#73785d"/><path d="M220 79 L255 67 293 75 320 66 320 140 220 140Z" fill="#73785d"/><path d="M0 100 L42 94 76 110 100 100 100 140 0 140Z" fill="#4e5b49"/><path d="M220 100 L260 96 300 108 320 91 320 140 220 140Z" fill="#4e5b49"/><path d="M100 79 Q160 106 220 79" fill="none" stroke="#cbaa71" stroke-width="6"/><path d="M100 62 Q160 89 220 62" fill="none" stroke="#cbaa71" stroke-width="2"/><path d="M100 62.0 v17" stroke="#cbaa71" stroke-width="1.5"/><path d="M115 67.9 v17" stroke="#cbaa71" stroke-width="1.5"/><path d="M130 72.1 v17" stroke="#cbaa71" stroke-width="1.5"/><path d="M145 74.7 v17" stroke="#cbaa71" stroke-width="1.5"/><path d="M160 75.5 v17" stroke="#cbaa71" stroke-width="1.5"/><path d="M175 74.7 v17" stroke="#cbaa71" stroke-width="1.5"/><path d="M190 72.1 v17" stroke="#cbaa71" stroke-width="1.5"/><path d="M205 67.9 v17" stroke="#cbaa71" stroke-width="1.5"/><path d="M220 62.0 v17" stroke="#cbaa71" stroke-width="1.5"/><circle cx="15" cy="45" r="4" fill="#f5e9ca"/><path d="M15 50 v13 m-4 -8 h8 m-4 8 l-4 7 m4 -7 l4 7" stroke="#f5e9ca" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="45" r="4" fill="#f5e9ca"/><path d="M32 50 v13 m-4 -8 h8 m-4 8 l-4 7 m4 -7 l4 7" stroke="#f5e9ca" stroke-width="2" stroke-linecap="round"/><circle cx="49" cy="45" r="4" fill="#f5e9ca"/><path d="M49 50 v13 m-4 -8 h8 m-4 8 l-4 7 m4 -7 l4 7" stroke="#f5e9ca" stroke-width="2" stroke-linecap="round"/><circle cx="66" cy="45" r="4" fill="#f5e9ca"/><path d="M66 50 v13 m-4 -8 h8 m-4 8 l-4 7 m4 -7 l4 7" stroke="#f5e9ca" stroke-width="2" stroke-linecap="round"/><circle cx="83" cy="45" r="4" fill="#f5e9ca"/><path d="M83 50 v13 m-4 -8 h8 m-4 8 l-4 7 m4 -7 l4 7" stroke="#f5e9ca" stroke-width="2" stroke-linecap="round"/><circle cx="88" cy="49" r="16" fill="#e9b95c" opacity=".15"/><path d="M88 55v8" stroke="#cbaa71" stroke-width="2" stroke-linecap="round"/><path d="M88 43 Q82 50 88 54 Q95 49 88 43" fill="#ffd279"/><text x="160" y="126" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#e0ddcc">One bridge. One torch.</text></svg><div class="bridge-times">'+[1,3,6,8,12].map(n=>'<div><span class="explorer" aria-hidden="true">♟</span><strong>'+n+'</strong><small>min</small></div>').join("")+'</div><ul class="rules"><li>A maximum of two people can cross at once.</li><li>Anyone crossing must carry the group’s only torch.</li><li>When two people cross together, they travel at the slower person’s speed.</li><li>Someone must bring the torch back whenever others are still waiting.</li></ul><p class="bridge-question">What is the minimum number of minutes needed for all five explorers to cross?</p>',answers:["29","29 minutes","29 mins","29 min","twenty nine","twenty-nine minutes","twenty nine mins"],hints:["Sending the fastest person back every time is not necessarily the most efficient strategy.","Try getting the two slowest explorers across the bridge together, using the two fastest explorers to manage the torch."],reveal:"Final stop unlocked: board games at Little Nevis!"}
+];
+const STORE="helen-rob-christmas-adventure-v2";
+let stage=-1;
+try{const raw=localStorage.getItem(STORE);if(raw!==null){const saved=Number(raw);if(Number.isInteger(saved)&&saved>=-1&&saved<=clues.length)stage=saved;}}catch(_){}
+const paper=document.getElementById("paper"),route=document.getElementById("route"),reset=document.getElementById("reset"),journal=document.getElementById("journal");
+const normalize=s=>s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+function setStage(n){stage=n;try{localStorage.setItem(STORE,String(n));}catch(_){}}
+function renderRoute(){
+ route.hidden=stage<0||stage>=clues.length;
+ if(route.hidden)return;
+ route.innerHTML='<div class="route-head"><h2>Your itinerary</h2><span>'+stage+' of 6 clues solved</span></div><div class="route-grid">'+stops.map((stop,i)=>{
+   const time=stage>=stop.timeAt,title=stage>=stop.titleAt,done=time&&title;
+   return '<div class="route-stop '+(done?'done':'')+'"><span class="route-index" aria-hidden="true">'+(done?'✓':String(i+1).padStart(2,"0"))+'</span><div><span class="route-time">'+(time?stop.time:'Time locked')+'</span><strong>'+ (title?stop.title:"Destination locked")+'</strong></div></div>';
+ }).join("")+'</div>';
+}
+function renderJournal(){
+ journal.hidden=stage<=0||stage>=clues.length;
+ if(journal.hidden)return;
+ journal.innerHTML='<details><summary>Clue journal · '+stage+' solved</summary><ol>'+clues.slice(0,stage).map(c=>'<li><span>'+c.title+'</span><strong>'+c.answers[0].toUpperCase()+'</strong></li>').join("")+'</ol></details>';
+}
+function render(message="",moveFocus=false){
+ reset.hidden=stage<0;renderRoute();renderJournal();
+ if(stage===-1){
+  paper.innerHTML='<section class="intro fade"><p class="eyebrow">A special invitation</p><h2>Dear Helen &amp; Rob,</h2><p>Merry Christmas! Instead of cluttering Little Nevis after your recent purging, your present this year is a (hopefully) fun day out! To keep you entertained in the meantime, we&#39;ve created a treasure hunt that will reveal the activities we&#39;ll be completing on the day. Luck be with you</p><div class="divider" aria-hidden="true">✦</div><p>Six puzzles stand between you and your secret itinerary. Work together to solve each one. Hints are available if you get stuck.</p><p class="signoff">Love, Bailey &amp; Katie</p><button class="primary" id="begin" type="button">Begin the adventure &nbsp;→</button></section>';
+  document.getElementById("begin").onclick=()=>{setStage(0);render("",true)};
+ }else if(stage>=clues.length){
+  paper.innerHTML='<section class="fade"><div class="final-top"><div class="big-star" aria-hidden="true">✦</div><p class="eyebrow">Mission accomplished · 6 of 6</p><h2 tabindex="-1" id="heading">Your Christmas adventure!</h2><p>Congratulations, Helen &amp; Rob! You’ve cracked every clue. Here’s what we have planned for your day together.</p></div><div class="itinerary">'+stops.map((stop,i)=>'<article class="itin"><div class="itin-num">'+String(i+1).padStart(2,"0")+'</div><div><p class="eyebrow">'+stop.time+'</p><h3>'+stop.title+'</h3><p>'+stop.description+'</p></div></article>').join("")+'</div><p class="final-note">Merry Christmas! We can’t wait.</p><p class="signoff final-signoff">Love, Bailey &amp; Katie ♥</p></section>';
+ }else{
+  const c=clues[stage];
+  paper.innerHTML='<section class="fade">'+(message?'<div class="success" role="status">✓ &nbsp;'+message+'</div>':'')+'<div class="progress"><span class="progress-label">Clue '+(stage+1)+' of '+clues.length+'</span><div class="segments" aria-hidden="true">'+clues.map((_,i)=>'<span class="segment '+(i<stage?'done':i===stage?'current':'')+'"></span>').join("")+'</div></div><h2 id="heading" tabindex="-1">'+c.title+'</h2><p class="clue-copy">'+c.text+'</p>'+(c.puzzle?'<div class="puzzle">'+c.puzzle+'</div>':'')+'<div id="answer-form"><label for="answer" class="answer-label">Your answer</label><div class="answer-row"><input id="answer" aria-describedby="error" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button id="unlock-button" class="primary" type="button">'+(stage===clues.length-1?'Reveal itinerary':'Unlock next clue')+' &nbsp;→</button></div><p id="error" class="error" role="status" hidden></p></div><div id="hints" aria-live="polite"></div><button id="hint-button" type="button" class="hint-button" aria-controls="hints">Need a hint?</button></section>';
+  const input=document.getElementById("answer"),error=document.getElementById("error"),hints=document.getElementById("hints"),hintButton=document.getElementById("hint-button");
+  const unlock=()=>{const a=normalize(input.value);if(a&&c.answers.some(x=>normalize(x)===a)){setStage(stage+1);render(c.reveal,true)}else{error.textContent=a?"Not quite! Try another answer or reveal a hint.":"Enter an answer to unlock the next clue.";error.hidden=false;input.setAttribute("aria-invalid","true");input.focus()}};
+  document.getElementById("unlock-button").onclick=unlock;
+  input.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();unlock();}};
+  input.oninput=()=>{error.hidden=true;input.removeAttribute("aria-invalid")};
+  let hintCount=0;
+  hintButton.onclick=()=>{if(hintCount<c.hints.length){hints.innerHTML+='<p class="hint"><strong>Hint '+(hintCount+1)+':</strong> '+c.hints[hintCount]+'</p>';hintCount++;hintButton.textContent=hintCount<c.hints.length?"Need another hint?":"Both hints revealed";hintButton.disabled=hintCount>=c.hints.length;}};
+ }
+ if(moveFocus){const h=document.getElementById("heading");if(h){h.focus({preventScroll:true});if(paper.getBoundingClientRect().top<0)paper.scrollIntoView({block:"start",behavior:"auto"});}}
+}
+reset.onclick=()=>{if(confirm("Start the adventure from the beginning? Your current progress will be lost.")){setStage(-1);render();document.getElementById("begin").focus();}};
+render();
+</script>
+</body>
+</html>
